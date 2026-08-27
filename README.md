@@ -9,15 +9,16 @@ Additionally, you can configure formatting settings.
   "lsp": {
     "actionscript": {
       "initialization_options": {
-        "sdk_path": "/path/to/sdk"
-      },
-      "format": {
-        "insertSpaceAfterCommaDelimiter": true,
-        "insertSpaceAfterSemicolonInForStatements": false,
-        "insertSpaceAtStartOfLineComment": true,
-        "insertSpaceBeforeAndAfterBinaryOperators": true,
-        "insertSpaceBetweenMetadataAttributes": false,
-        "placeOpenBraceOnNewLine": false
+        "sdk_path": "/path/to/sdk",
+        "format": {
+          "insertSpaceAfterCommaDelimiter": true,
+          "insertSpaceAfterKeywordsInControlFlowStatements": true,
+          "insertSpaceAfterSemicolonInForStatements": false,
+          "insertSpaceAtStartOfLineComment": true,
+          "insertSpaceBeforeAndAfterBinaryOperators": true,
+          "insertSpaceBetweenMetadataAttributes": false,
+          "placeOpenBraceOnNewLine": false
+        }
       }
     }
   }
