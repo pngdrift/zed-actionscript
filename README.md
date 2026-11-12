@@ -3,6 +3,7 @@ ActionScript language support for [Zed](https://github.com/zed-industries/zed).
 
 ## Configuration
 In the `settings.json` file, you need to add the path to the SDK.
+(If you don't set it, the extension uses the `FLEX_HOME` or `AIR_HOME` environment variable)
 Additionally, you can configure formatting settings.
 ```jsonc
 {

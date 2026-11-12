@@ -4,7 +4,7 @@ use zed::LanguageServerId;
 use zed_extension_api::{
     self as zed,
     lsp::{Completion, CompletionKind},
-    serde_json::{json},
+    serde_json::json,
     settings::LspSettings,
     CodeLabelSpan, Result,
 };
@@ -57,9 +57,17 @@ impl zed::Extension for As3Extension {
             .map_err(|e| format!("failed to download file: {e}"))?;
         }
         let sdk_path = initialization_options.as_ref().and_then(|s| {
-            s.get("sdk_path")
-                .and_then(|v| v.as_str())
-                .map(|v| v.to_string())
+            {
+                s.get("sdk_path")
+                    .and_then(|v| v.as_str())
+                    .map(|v| v.to_string())
+            }
+            .or_else(|| {
+                let env = worktree.shell_env();
+                ["FLEX_HOME", "AIR_HOME"]
+                    .iter()
+                    .find_map(|key| env.iter().find(|(k, _)| k == key).map(|(_, v)| v.clone()))
+            })
         });
 
         if sdk_path.is_none() {
